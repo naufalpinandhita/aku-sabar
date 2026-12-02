@@ -81,4 +81,11 @@ class QueueController extends Controller
 
         return redirect()->route('admin.dashboard')->with('info', $message);
     }
+
+    public function admin(){
+        $current = Queue::where('status', 'serving')->first();
+        $queues = Queue::with('admin')->orderBy('queue_number', 'asc')->get();
+
+        return view('admin', compact('current', 'queues'));
+    }
 }
