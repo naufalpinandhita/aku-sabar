@@ -88,4 +88,17 @@ class QueueController extends Controller
 
         return view('admin', compact('current', 'queues'));
     }
+
+    public function store(){
+        $nextNumber = (Queue::max('queue_number') ?? 0) + 1;
+
+        Queue::create([
+            'queue_number' => $nextNumber,
+            'status' => 'waiting',
+        ]);
+
+        $formatted = str_pad($nextNumber, 3, '0', STR_PAD_LEFT);
+
+        return redirect()->route('admin.dashboard')->with('info', "Antrean {$formatted} berhasil ditambahkan.");
+    }
 }

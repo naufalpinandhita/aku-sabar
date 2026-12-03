@@ -93,6 +93,18 @@ body {
     border-radius: 10px;
 }
 
+.btn-tambah {
+    position: fixed;
+    bottom: 105px;
+    right: 75px;
+    z-index: 100;
+    background-color: rgb(61, 123, 61);
+    color: white;
+    padding: 10px;
+    border: 0;
+    border-radius: 10px;
+}
+
 .btn-next:hover,
 .btn-prev:hover,
 .btn-logout:hover, .btn-modal:hover {

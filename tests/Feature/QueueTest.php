@@ -106,4 +106,28 @@ class QueueTest extends TestCase
             'status' => 'serving',
         ]);
     }
+
+    public function test_guest_cannot_store_new_queue(): void
+    {
+        $response = $this->post(route('admin.store'));
+
+        $response->assertRedirect(route('login'));
+        $this->assertDatabaseMissing('queues', [
+            'queue_number' => 4,
+        ]);
+    }
+
+    public function test_admin_can_store_new_queue(): void
+    {
+        $response = $this->actingAs($this->admin)->post(route('admin.store'));
+
+        $response->assertRedirect(route('admin.dashboard'))
+            ->assertSessionHas('info', 'Antrean 004 berhasil ditambahkan.');
+
+        $this->assertDatabaseHas('queues', [
+            'queue_number' => 4,
+            'status' => 'waiting',
+            'admin_id' => null,
+        ]);
+    }
 }

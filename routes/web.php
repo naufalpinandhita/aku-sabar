@@ -17,4 +17,5 @@ Route::middleware('auth')->group(function () {
     Route::post('/admin/next', [QueueController::class, 'next'])->name('admin.next');
     Route::post('/admin/prev', [QueueController::class, 'prev'])->name('admin.prev');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::post('/admin/queues', [QueueController::class, 'store'])->name('admin.store');
 });
