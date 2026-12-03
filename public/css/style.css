@@ -1,0 +1,354 @@
+:root {
+    --bg: #F5F5F0;
+    --text: #2A1A0E;
+    --primary: #359FA0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    justify-content: center;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn {
+    display: flex;
+    justify-content: space-between;
+    margin-left: 1%;
+    margin-right: 1%;
+}
+
+.btn-next {
+    background-color: green;
+    color: white;
+    padding: 10px 45px;
+    border-radius: 10px;
+    border: 0;
+    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.10);
+}
+
+.btn-prev {
+    background-color: green;
+    color: white;
+    padding: 10px 45px;
+    border-radius: 10px;
+    border: 0;
+    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.10);    
+}
+
+.btn-logout {
+    position: fixed;
+    bottom: 50px;
+    right: 25px;
+    z-index: 100;
+    background-color: red;
+    color: white;
+    padding: 10px;
+    border: 0;
+    border-radius: 10px;
+}
+
+.btn-admin-login {
+    position: fixed;
+    bottom: 50px;
+    right: 25px;
+    z-index: 100;
+    background-color: var(--text);
+    color: white;
+    padding: 10px;
+    border: 0;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.btn-admin-login:hover {
+    opacity: 0.85;
+    cursor: pointer;
+}
+
+.status-text {
+    margin-top: 8px;
+    margin-bottom: 0;
+    font-size: 14px;
+    color: #666;
+}
+
+.btn-modal {
+    position: fixed;
+    bottom: 100px;
+    right: 25px;
+    z-index: 100;
+    background-color: green;
+    color: white;
+    padding: 10px;
+    border: 0;
+    border-radius: 10px;
+}
+
+.btn-next:hover,
+.btn-prev:hover,
+.btn-logout:hover, .btn-modal:hover {
+    opacity: 0.85;
+    cursor: pointer;
+}
+
+.nomor-antrean {
+    top: 20px;
+    right: 25px;
+    font-size: 25px;
+    position: fixed;
+}
+
+.card {
+    position: relative;
+    width: 95%;
+    text-align: center;
+    background-color: antiquewhite;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    padding: 40px 5px;
+    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.10)
+}
+
+.status-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+    background-color: #7f8c8d;
+}
+
+.status-serving {
+    background-color: greenyellow;
+    color: #2A1A0E;
+}
+
+.status-waiting {
+    background-color: #e67e22;
+}
+
+.status-completed {
+    background-color: green;
+}
+
+.card-title {
+    font-weight: bolder;
+    font-size: 25px;
+}
+
+.card-antrean {
+    font-size: 100px;
+}
+
+.form {
+    margin: 15px auto;
+    width: 85%;
+    text-align: left;
+}
+
+.form label {
+    display: inline-block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.form input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.form input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.btn-login {
+    width: 85%;
+    margin-top: 10px;
+    padding: 10px;
+    background-color: var(--primary);
+    color: white;
+    border: 0;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.10);
+}
+
+.btn-login:hover {
+    opacity: 0.9;
+}
+
+.error {
+    color: #c0392b;
+    background-color: #fdecea;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 12px auto 0;
+    width: 85%;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.btn-modal {
+    position: fixed;
+    bottom: 105px;
+    right: 25px;
+    z-index: 100;
+    background-color: var(--primary);
+    color: white;
+    padding: 10px;
+    border: 0;
+    border-radius: 10px;
+}
+
+.btn-modal:hover {
+    opacity: 0.85;
+    cursor: pointer;
+}
+
+.antrean-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.antrean-modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: #fff;
+    width: 90%;
+    max-width: 400px;
+    max-height: 75vh;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    width: 90%;
+    max-width: 400px;
+    background-color: antiquewhite;
+    color: var(--text);
+    padding: 16px 20px;
+    border-radius: 12px 12px 0 0;
+    font-weight: bold;
+    font-size: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+.btn-close {
+    background: transparent;
+    border: 0;
+    color: var(--text);
+    padding: 0;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.btn-close:hover {
+    opacity: 0.7;
+}
+
+.modal-body {
+    width: 90%;
+    max-width: 400px;
+    max-height: 60vh;
+    overflow-y: auto;
+    background-color: #fff;
+    padding: 16px 20px;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+}
+
+.queue-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    background-color: var(--bg);
+}
+
+.queue-item:last-child {
+    margin-bottom: 0;
+}
+
+.queue-item.is-serving {
+    border: 2px solid var(--primary);
+    background-color: #e6f4f4;
+}
+
+.queue-num {
+    font-weight: bold;
+    font-size: 16px;
+    color: var(--text);
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+    background-color: #7f8c8d;
+}
+
+.badge-serving {
+    background-color: var(--primary);
+}
+
+.badge-completed {
+    background-color: green;
+}
+
+.badge-waiting {
+    background-color: #e67e22;
+}
+
+@media (min-width: 480px) {
+    .card {
+        max-width: 441px;
+    }
+    .btn {
+        justify-content: center;
+    }
+    .btn-next {
+        margin-left: 215px;
+    }
+}
+
